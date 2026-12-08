@@ -69,6 +69,18 @@ References:
 - Peer `allowed_peers` starts empty (closed); bridge still publishes a read snapshot for callers that load it
 - Full chat answers need a visitor-supplied LLM key (Otari credits optional for the hackathon)
 
+## Submission checklist
+
+| Item | Status |
+| --- | --- |
+| Public GitHub repo | Done — https://github.com/CAamelliaa/netops-sentinel-agentic-web |
+| Public site (GitHub Pages) | Done — https://caamelliaa.github.io/netops-sentinel-agentic-web/ |
+| Agent network JSON, runtime, UI, BYOK | In repo |
+| Screenshots | `demo/01-console.png`, `demo/02-top.png` |
+| Devpost text draft | `SUBMISSION.md` |
+| Human-narrated YouTube (< 2 min) | **Not done** — entrant must record and speak (see `DEMO_NARRATION.md`). Silent preview is not a substitute. |
+| Devpost form submit | **Not done** — entrant |
+
 ## Demo narration
 
 See `DEMO_NARRATION.md` for the entrant-read voiceover script (Chinese + English).

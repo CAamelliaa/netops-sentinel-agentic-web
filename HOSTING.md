@@ -1,23 +1,19 @@
 # Hosting & GitHub push
 
-This box has **cursor-github MCP read access** as `CAamelliaa`, but **no `gh` login / no token for create+push**, and the GitHub MCP has no create-repo or push-files tools.
+Public repo and GitHub Pages are already live:
 
-## One-time (user)
+- Repo: https://github.com/CAamelliaa/netops-sentinel-agentic-web
+- Pages: https://caamelliaa.github.io/netops-sentinel-agentic-web/ (HTTP 200)
 
-1. Create an empty **public** repo named e.g. `netops-sentinel-agentic-web` under `CAamelliaa` (GitHub website is fine).
-2. On this box (or your machine with the same files):
+GitHub Pages runs Jekyll by default and does **not** publish dot-directories. `.well-known/nsdeploy.json` returns 404 unless a root `.nojekyll` file is in the published branch. Keep `.nojekyll` in the repo so discovery files stay public.
 
-```bash
-cd /workspace/prizehunter/cognizant-agentic-web
-gh auth login   # or export GH_TOKEN
-git remote add origin https://github.com/CAamelliaa/netops-sentinel-agentic-web.git
-git push -u origin main
-```
+CORS: Pages responses include `Access-Control-Allow-Origin: *` on the checked public files.
 
-3. Enable **GitHub Pages**: Settings → Pages → Deploy from branch `main` / folder `/ (root)`.
-4. Public site URL will be:
-   `https://caamelliaa.github.io/netops-sentinel-agentic-web/`
-5. Confirm CORS: Pages serves static files; for cross-origin agent fetches you may need a custom header via a Pages alternative if judges link peers. Same-origin judges opening the site is enough for the entry.
+## Remaining (entrant only)
+
+1. Record a **human-narrated** demo under 2 minutes (script: `DEMO_NARRATION.md`). Do not use AI voiceover.
+2. Upload that video to YouTube as **public** and paste the link on Devpost.
+3. Submit the Devpost form. There is **no** YouTube URL yet.
 
 ## Local preview (already works)
 
