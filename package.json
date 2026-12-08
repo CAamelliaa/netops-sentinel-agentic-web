@@ -4,8 +4,8 @@
   "private": true,
   "description": "NetOps Sentinel \u2014 Open Agentic Web demo for Cognizant Open Agentic Web Challenge",
   "scripts": {
-    "build:network": "node ../agentic-web-ref/skills/agentify-website/scripts/build_network.mjs netops_sentinel.hocon --manifest agent-manifest.json",
-    "serve": "node ../agentic-web-ref/skills/agentify-website/scripts/serve_site.mjs . --host 127.0.0.1 --port 8090",
+    "build:network": "node scripts/build_network.mjs netops_sentinel.hocon --manifest agent-manifest.json",
+    "serve": "node scripts/serve_site.mjs . --host 127.0.0.1 --port 8090",
     "test": "node --test tests/*.mjs"
   },
   "engines": {
