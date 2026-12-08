@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "netops_sentinel",
+      "front_man": "netops_front",
+      "aliases": [
+        "netops_sentinel",
+        "netops_front"
+      ],
+      "url": "netops_sentinel"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

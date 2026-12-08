@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NetOps Sentinel — Open Agentic Web</title>
+  <meta name="description" content="Browser-native network operations and security console conforming to the Open Agentic Web MVP specification." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="assistant.css" />
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <div>
+        <h1>NetOps Sentinel</h1>
+        <p>Open Agentic Web · Network ops &amp; security console</p>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge">BYOK in browser</span>
+      <span class="badge">Synthetic lab only</span>
+      <span class="badge">MVP spec 0.3</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Operate a lab network with agents that stay on the open web</h2>
+      <p>
+        NetOps Sentinel is a public, static Open Agentic Web site: a JSON agent network, an in-browser runtime,
+        and a console UI operators can use by hand or through agents. Keys stay in the visitor browser.
+        Topology and alerts are synthetic demo data — nothing is pushed to real devices.
+      </p>
+      <div class="stats" aria-label="Console summary">
+        <div class="stat"><div class="label">Devices</div><div class="value" id="stat-devices">—</div></div>
+        <div class="stat"><div class="label">Open alerts</div><div class="value" id="stat-open-alerts">—</div></div>
+        <div class="stat"><div class="label">Critical open</div><div class="value" id="stat-critical">—</div></div>
+        <div class="stat"><div class="label">Staged ACL</div><div class="value" id="stat-staged">—</div></div>
+        <div class="stat"><div class="label">State version</div><div class="value" id="stat-version">—</div></div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="devices-h">
+      <h3 id="devices-h">Device inventory</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Role</th><th>Site</th><th>Platform</th><th>Mgmt IP</th><th>Status</th><th>CPU</th><th>Mem</th></tr>
+          </thead>
+          <tbody id="device-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="panel" aria-labelledby="alerts-h">
+        <h3 id="alerts-h">Alerts</h3>
+        <div class="toolbar">
+          <label>Severity
+            <select id="filter-severity">
+              <option value="all">all</option>
+              <option value="critical">critical</option>
+              <option value="high">high</option>
+              <option value="medium">medium</option>
+              <option value="low">low</option>
+            </select>
+          </label>
+          <label>Status
+            <select id="filter-status">
+              <option value="all">all</option>
+              <option value="open">open</option>
+              <option value="acked">acked</option>
+            </select>
+          </label>
+          <label>Acknowledge
+            <select id="alert-select"></select>
+          </label>
+          <button type="button" id="btn-ack-selected">Ack selected</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Sev</th><th>Device</th><th>Title</th><th>Status</th><th>Opened</th></tr>
+            </thead>
+            <tbody id="alert-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="runbooks-h">
+        <h3 id="runbooks-h">Runbooks</h3>
+        <ul id="runbook-list"></ul>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="acl-h">
+      <h3 id="acl-h">ACL staging (demo)</h3>
+      <div class="toolbar">
+        <label>Device<select id="acl-device"></select></label>
+        <label>Action
+          <select id="acl-action">
+            <option value="deny">deny</option>
+            <option value="permit">permit</option>
+          </select>
+        </label>
+        <label>Source<input id="acl-src" placeholder="203.0.113.44/32" /></label>
+        <label>Dest<input id="acl-dst" placeholder="10.10.0.0/16" /></label>
+        <label>Service<input id="acl-service" placeholder="tcp/443" /></label>
+        <label>Note<input id="acl-note" placeholder="block noisy scanner" /></label>
+        <button type="button" id="btn-stage-acl">Stage rule</button>
+      </div>
+      <div class="toolbar">
+        <label>Operator for apply<input id="apply-operator" value="console-operator" /></label>
+        <button type="button" id="btn-apply-acl">Apply staged ACL</button>
+        <button type="button" class="secondary" onclick="location.reload()">Reset lab tab</button>
+      </div>
+      <h3>Staged</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Device</th><th>Action</th><th>Src</th><th>Dst</th><th>Service</th><th>Note</th></tr></thead>
+          <tbody id="staged-body"></tbody>
+        </table>
+      </div>
+      <h3 style="margin-top:1rem">Applied policy (demo)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Device</th><th>Action</th><th>Src</th><th>Dst</th><th>Service</th><th>Note</th></tr></thead>
+          <tbody id="applied-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="chg-h">
+      <h3 id="chg-h">Change log</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Type</th><th>Operator</th><th>Summary</th><th>At</th></tr></thead>
+          <tbody id="change-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask NetOps Sentinel</h2>
+      <p>Ask about devices, alerts, runbooks, stage ACL changes, acknowledge alerts, or apply a staged policy after you confirm.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Keys stay in your browser. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      Built for the <a href="https://cognizant-agenticweb.devpost.com/">Cognizant Open Agentic Web Challenge</a>.
+      Conforms to the public MVP agent-site artifacts (manifest, resolved network JSON, browser runtime, BYOK, site actions).
+    </p>
+  </main>
+</body>
+</html>
